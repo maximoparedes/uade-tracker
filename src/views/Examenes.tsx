@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useAppContext } from '../context/AppContext'
-import { daysUntil, formatDateFull, isToday, isPast, todayStr } from '../utils/dates'
+import { daysUntil, formatDateFull, isToday, todayStr } from '../utils/dates'
 import { COLORS } from '../utils/colors'
 
 const TIPO_LABEL: Record<string, string> = {
