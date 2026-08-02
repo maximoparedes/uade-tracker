@@ -1,14 +1,15 @@
-import { LayoutDashboard, Calendar, GitCommitHorizontal, BookOpen, Map, Settings, LogOut } from 'lucide-react'
+import { LayoutDashboard, Calendar, GitCommitHorizontal, BookOpen, Map, GraduationCap, Settings, LogOut } from 'lucide-react'
 import type { User } from 'firebase/auth'
 
-export type ViewType = 'dashboard' | 'calendario' | 'timeline' | 'materias' | 'carrera'
+export type ViewType = 'dashboard' | 'calendario' | 'timeline' | 'materias' | 'examenes' | 'carrera'
 
 const ITEMS = [
-  { id: 'dashboard' as ViewType, label: 'Inicio',     icon: LayoutDashboard },
+  { id: 'dashboard' as ViewType,  label: 'Inicio',     icon: LayoutDashboard },
   { id: 'calendario' as ViewType, label: 'Calendario', icon: Calendar },
-  { id: 'timeline' as ViewType,  label: 'Timeline',   icon: GitCommitHorizontal },
-  { id: 'materias' as ViewType,  label: 'Materias',   icon: BookOpen },
-  { id: 'carrera' as ViewType,   label: 'Carrera',    icon: Map },
+  { id: 'timeline' as ViewType,   label: 'Timeline',   icon: GitCommitHorizontal },
+  { id: 'materias' as ViewType,   label: 'Materias',   icon: BookOpen },
+  { id: 'examenes' as ViewType,   label: 'Exámenes',   icon: GraduationCap },
+  { id: 'carrera' as ViewType,    label: 'Carrera',    icon: Map },
 ]
 
 interface NavBarProps {

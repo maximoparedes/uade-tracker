@@ -12,6 +12,7 @@ import { Dashboard } from './views/Dashboard'
 import { Calendario } from './views/Calendario'
 import { TimelinePage } from './views/Timeline'
 import { Materias } from './views/Materias'
+import { Examenes } from './views/Examenes'
 import { Carrera } from './views/Carrera'
 import type { Cuatrimestre } from './types'
 
@@ -56,6 +57,7 @@ function AuthenticatedApp({ user }: { user: User }) {
         {activeView === 'calendario' && <Calendario />}
         {activeView === 'timeline' && <TimelinePage />}
         {activeView === 'materias' && <Materias />}
+        {activeView === 'examenes' && <Examenes />}
         {activeView === 'carrera' && <Carrera />}
       </AppShell>
       <SettingsModal isOpen={showSettings} onClose={() => setShowSettings(false)} />

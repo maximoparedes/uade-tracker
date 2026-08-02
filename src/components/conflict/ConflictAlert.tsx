@@ -1,13 +1,41 @@
-import { AlertTriangle, Zap } from 'lucide-react'
+import { useState } from 'react'
+import { AlertTriangle, Zap, X } from 'lucide-react'
 import { useAppContext } from '../../context/AppContext'
 import { formatDateFull } from '../../utils/dates'
 
+const STORAGE_KEY = 'dismissed-conflicts'
+
+function getDismissed(): Set<string> {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    return new Set(raw ? JSON.parse(raw) : [])
+  } catch {
+    return new Set()
+  }
+}
+
+function saveDismissed(set: Set<string>) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]))
+}
+
 export function ConflictAlert() {
   const { conflicts } = useAppContext()
-  if (!conflicts.length) return null
+  const [dismissed, setDismissed] = useState<Set<string>>(getDismissed)
 
-  const triple = conflicts.find(c => c.items.length >= 3)
-  const others = conflicts.filter(c => c !== triple)
+  const visible = conflicts.filter(c => !dismissed.has(c.fecha))
+  if (!visible.length) return null
+
+  function dismiss(fecha: string) {
+    setDismissed(prev => {
+      const next = new Set(prev)
+      next.add(fecha)
+      saveDismissed(next)
+      return next
+    })
+  }
+
+  const triple = visible.find(c => c.items.length >= 3)
+  const others = visible.filter(c => c !== triple)
 
   return (
     <div className="space-y-3 mb-5">
@@ -20,9 +48,16 @@ export function ConflictAlert() {
               <span className="font-display font-bold text-amber-400 text-sm uppercase tracking-widest">
                 Conflicto crítico
               </span>
-              <span className="font-mono text-xs text-amber-400/70 ml-auto">
+              <span className="font-mono text-xs text-amber-400/70 ml-auto mr-2">
                 {formatDateFull(triple.fecha)}
               </span>
+              <button
+                onClick={() => dismiss(triple.fecha)}
+                className="text-amber-400/50 hover:text-amber-400 transition-colors shrink-0"
+                title="Entendido"
+              >
+                <X size={16} />
+              </button>
             </div>
             <p className="font-display text-white font-semibold text-base mb-2">
               {triple.items.length} exámenes el mismo día — necesitás resolver esto con la facultad
@@ -36,6 +71,12 @@ export function ConflictAlert() {
                 </li>
               ))}
             </ul>
+            <button
+              onClick={() => dismiss(triple.fecha)}
+              className="mt-3 text-xs font-display text-amber-400/60 hover:text-amber-400 transition-colors underline underline-offset-2"
+            >
+              Entendido, ocultar
+            </button>
           </div>
         </div>
       )}
@@ -46,12 +87,19 @@ export function ConflictAlert() {
           className="rounded-xl border border-amber-400/30 bg-amber-400/5 px-4 py-3 flex items-start gap-3"
         >
           <AlertTriangle size={15} className="text-amber-400 mt-0.5 shrink-0" />
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <span className="font-mono text-xs text-amber-400">{formatDateFull(conflict.fecha)}</span>
             <p className="text-sm text-slate-200 mt-0.5">
               {conflict.items.map(i => i.materia.nombre).join(' · ')}
             </p>
           </div>
+          <button
+            onClick={() => dismiss(conflict.fecha)}
+            className="text-amber-400/40 hover:text-amber-400 transition-colors shrink-0 mt-0.5"
+            title="Entendido"
+          >
+            <X size={14} />
+          </button>
         </div>
       ))}
     </div>

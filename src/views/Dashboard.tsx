@@ -43,8 +43,8 @@ export function Dashboard() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <HorarioHoy />
         <div className="space-y-3">
-          <Countdown label="Próxima fecha" />
-          <Countdown label="Próximo parcial" tipos={['parcial_1', 'parcial_2']} />
+          <Countdown label="Próxima evaluación" />
+          <Countdown label="Próximo final" tipos={['final', 'final_adelantado', 'trabajo_final']} />
         </div>
       </div>
 
