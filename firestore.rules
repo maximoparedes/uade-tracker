@@ -1,0 +1,19 @@
+rules_version = '2';
+
+// Reglas de seguridad de Firestore para uade-tracker.
+//
+// La apiKey de src/firebase.ts es pública por diseño: lo que protege los datos
+// son estas reglas. Cada usuario solo puede leer y escribir su propio documento
+// users/{uid} y lo que cuelga de él (users/{uid}/storage/appData, carreraData).
+// Todo lo demás queda denegado.
+//
+// Para aplicarlas: Firebase Console > Firestore Database > Rules (pegar y Publish),
+// o `npx firebase-tools deploy --only firestore:rules`.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Con rules_version 2, {document=**} también abarca al propio users/{userId}.
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
