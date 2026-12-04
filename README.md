@@ -1,32 +1,27 @@
-# React + TypeScript + Vite
+# UADE Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+App web (instalable como PWA) para seguir la cursada en la UADE: materias del cuatrimestre, horarios, parciales y finales, y el avance en el plan de la carrera.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Dashboard**: horario de hoy y cuenta regresiva a la próxima evaluación.
+- **Materias**: materias por cuatrimestre, con sus evaluaciones y notas.
+- **Calendario**: vista semanal y mensual; alerta de superposición de horarios; exportación a calendario (`.ics`).
+- **Exámenes** y **Timeline** del cuatrimestre.
+- **Carrera**: plan de estudios y materias aprobadas.
+- Login con Google o email (Firebase Auth); los datos se sincronizan con Firestore y funcionan offline.
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 19 · TypeScript · Vite · Tailwind CSS · Firebase (Auth + Firestore) · vite-plugin-pwa
 
-## Expanding the Oxlint configuration
+## Correr en local
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Seguridad
+
+La configuración de Firebase en `src/firebase.ts` es pública por diseño. Lo que protege los datos son las reglas de `firestore.rules`: cada usuario solo puede leer y escribir lo suyo (`users/{uid}/...`). Si se modifican, publicarlas desde Firebase Console → Firestore Database → Rules, o con `npx firebase-tools deploy --only firestore:rules`.
